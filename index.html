@@ -1,1 +1,607 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RoqueLab — Ensinando xadrez do básico ao avançado</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f172a%22%2F%3E%3Cpath%20d%3D%22M18%2010h6v5.5h5V10h6v5.5h5V10h6v10.5l-5%204.8v8.4l11.5%2017c1.8%202.9-.3%206.3-3.7%206.3H15.2c-3.4%200-5.5-3.4-3.7-6.3L23%2033.7v-8.4l-5-4.8V10z%22%20fill%3D%22none%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2024h18%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2029.5v5.5L18.5%2050c-.8%201.3.1%202.8%201.6%202.8h23.8c1.5%200%202.4-1.5%201.6-2.8L36%2035v-5.5%22%20fill%3D%22none%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23.8%2041h6M20.8%2046.2h5%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><link rel="stylesheet" href="styles.css"></head><body><button class="sidebar-toggle hidden" id="sidebar-toggle-btn" aria-label="Abrir menu lateral">☰ Menu</button><div class="sidebar-backdrop" id="sidebar-backdrop"></div><aside class="app-sidebar" id="app-sidebar" aria-label="Menu lateral"><div class="sidebar-head"><div class="sidebar-brand"><span class="sidebar-brand-icon"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></span><span>Roque<span class="lab">Lab</span></span></div><button class="sidebar-close" id="sidebar-close-btn" aria-label="Fechar menu">✕</button></div><div class="sidebar-scroll"><nav class="sidebar-nav sidebar-home-nav" aria-label="Início"><button class="sidebar-item sidebar-home-btn" data-sb-screen="question" type="button"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Voltar ao início</span></button></nav><div class="sidebar-section-title" data-i18n="sb_jogar">Jogar</div><nav class="sidebar-nav" aria-label="Jogar"><button class="sidebar-item" data-sb-screen="jogar"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><span data-i18n="nav_jogar">Jogar contra I.A.</span></button><button class="sidebar-item" data-sb-screen="online"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Jogar Online</span></button></nav><div class="sidebar-divider"></div><div class="sidebar-section-title" data-i18n="sb_estudos">Estudos</div><nav class="sidebar-nav" aria-label="Estudos"><button class="sidebar-item" data-sb-screen="aberturas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5h14V4M9 4v2M15 4v2M7 9l-1 9h12l-1-9M4 21h16v-3H4z"/></svg></span><span>Aberturas</span></button><button class="sidebar-item" data-sb-screen="taticas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Táticas</span></button><button class="sidebar-item" data-sb-screen="mates"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></span><span>Padrões de Mate</span></button><button class="sidebar-item" data-sb-screen="finais"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><span>Finais</span></button><button class="sidebar-item" data-sb-screen="estrategia"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v1a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v1a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/></svg></span><span>Estratégia</span></button><button class="sidebar-item" data-sb-screen="defesa"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Defesa &amp; Profilaxia</span></button><button class="sidebar-item" data-sb-screen="treino"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Treino Rápido</span></button><button class="sidebar-item" data-sb-screen="rush"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></span><span>Puzzle Rush</span></button></nav><div class="sidebar-divider"></div><div class="sidebar-section-title" data-i18n="sb_analises">Análises</div><nav class="sidebar-nav" aria-label="Análises"><button class="sidebar-item" data-sb-screen="pgn"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><span>Analisar PGN</span></button><button class="sidebar-item" data-sb-screen="livre"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span>Tabuleiro Livre</span></button><button class="sidebar-item" data-sb-screen="mestres"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></span><span>Grandes Mestres</span></button><button class="sidebar-item" data-sb-screen="classicas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><span>Partidas Imortais</span></button></nav><div class="sidebar-divider"></div><div class="sidebar-section-title" data-i18n="sb_ferramentas">Ferramentas</div><nav class="sidebar-nav" aria-label="Ferramentas"><button class="sidebar-item" data-sb-screen="ia"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Análise com I.A.</span></button><button class="sidebar-item" data-sb-screen="coords"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span>Coordenadas</span></button><button class="sidebar-item" data-sb-screen="glossario"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span>Checklist &amp; Glossário</span></button><button class="sidebar-item" data-sb-screen="progresso"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Meu Progresso</span></button></nav></div><div class="sidebar-bottom"><div class="sb-profile-mini" id="sb-profile-mini"><div class="sb-avatar-sm" id="sb-avatar-sm">P</div><div class="sb-profile-name" id="sb-profile-name">Meu Perfil</div></div><div class="sidebar-config-wrap"><button class="sidebar-item" data-sb-screen="config"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span data-i18n="nav_config">Configurações</span></button></div><div class="sidebar-footer" id="sb-footer-text">RoqueLab · Ensinando xadrez do básico ao avançado</div></div></aside><div class="container"><header><h1><span class="header-brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></span><span id="header-brand-title" class="brand-wordmark">Roque<span class="lab">Lab</span></span></h1><p id="header-tagline">Ensinando xadrez do básico ao avançado</p></header><div class="top-bar hidden" id="top-bar"><div class="top-stats top-stats-clean"><button class="home-profile-chip" id="home-profile-bar" type="button" title="Editar perfil"><span class="home-profile-avatar" id="home-profile-avatar">♟️</span><span class="home-profile-name" id="home-profile-name">Visitante</span><svg class="hp-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><div class="stat-pill streak" id="streak-pill" title="Dias seguidos estudando"><svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4.5 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6-.2 2 .8 3.2 2 3.2-1.2-2.2-.8-5.4 0-8.2z"/></svg><span class="pill-value"><span id="streak-count">0</span> dia(s)</span></div></div></div><div class="card"><div id="screen-welcome" class="screen active"><div class="welcome-hero"><div class="welcome-badge roquelab-logo-badge"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></div><h2 class="brand-wordmark">Roque<span class="lab">Lab</span></h2><p class="welcome-tagline" id="welcome-tagline">Ensinando xadrez do básico ao avançado</p><p>No RoqueLab você evolui com planos de estudo sob medida, aberturas comentadas passo a passo, desafios táticos interativos, finais essenciais e análise de partidas.</p><button class="btn btn-primary welcome-cta" id="btn-start">Vamos começar →</button></div></div><div id="screen-question" class="screen"><div class="home-level-strip home-level-top"><div class="home-level-head"><h2>Qual a sua faixa de rating atual?</h2><p class="subtitle">Escolha seu nível para montar seu plano de estudos.</p></div><div class="options"><div class="option" data-level="200-600"><div class="range">200 – 600</div><div class="label">Iniciante absoluto</div></div><div class="option" data-level="600-1000"><div class="range">600 – 1000</div><div class="label">Iniciante</div></div><div class="option" data-level="1000-1400"><div class="range">1000 – 1400</div><div class="label">Intermediário</div></div><div class="option" data-level="1400-2000"><div class="range">1400 – 2000</div><div class="label">Avançado</div></div></div></div><div class="q-quick-links home-quick-links home-quick-links-4"><button class="q-action-card" id="go-jogar-btn" type="button"><span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><span class="q-action-text"><strong>Jogar contra I.A.</strong><span>Partida rápida no tabuleiro</span></span><span class="q-action-arrow" aria-hidden="true">→</span></button><button class="q-action-card" id="go-online-btn" type="button"><span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="q-action-text"><strong>Jogar Online</strong><span>Bullet, Blitz e Rápidas</span></span><span class="q-action-arrow" aria-hidden="true">→</span></button><button class="q-action-card" id="go-estudar-btn" type="button"><span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="q-action-text"><strong>Estudar por tema</strong><span>Aberturas, táticas e finais</span></span><span class="q-action-arrow" aria-hidden="true">→</span></button><button class="q-action-card" id="go-ferramentas-btn" type="button"><span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="q-action-text"><strong>Ferramentas</strong><span>I.A., tabuleiro livre e PGN</span></span><span class="q-action-arrow" aria-hidden="true">→</span></button></div></div><div id="screen-jogar" class="screen"><div class="jogar-screen-topbar"><button class="btn btn-secondary jogar-back-btn" id="back-from-jogar" type="button">← Voltar ao início</button></div><section id="home-play-section" class="home-play-section" aria-label="Jogar contra o bot"><div class="home-play-layout"><div class="home-play-board-col"><div class="home-play-eval"><div class="eval-bar-wrap" title="Avaliação da posição"><div class="eval-bar-fill" id="home-eval-fill"></div><div class="eval-bar-label" id="home-eval-label">0.0</div></div></div><div class="home-play-board-wrap"><div id="home-play-board" class="puzzle-board home-play-board"></div></div></div><aside class="home-play-side"><div class="home-play-side-head"><h3 class="home-play-title">Jogar contra I.A.</h3><button class="hp-link-btn" id="home-open-ia-btn" type="button">Análise completa →</button></div><div class="home-play-status" id="home-play-status">Sua vez (Brancas)</div><div class="home-play-meta-line"><span id="home-bot-name">Bot Fácil</span><span class="hp-dot">·</span><span>Lance <strong id="home-move-num">1</strong></span></div><div class="home-play-inline-opts"><div class="home-play-group" id="home-bot-levels" role="group" aria-label="Nível do bot"><span class="hp-label">Nível</span><div class="hp-seg"><button class="chip-btn active" data-hp-depth="1" type="button">Fácil</button><button class="chip-btn" data-hp-depth="2" type="button">Médio</button><button class="chip-btn" data-hp-depth="3" type="button">Forte</button></div></div><div class="home-play-group" id="home-bot-sides" role="group" aria-label="Cor das peças"><span class="hp-label">Cor</span><div class="hp-seg"><button class="chip-btn active" data-hp-side="w" type="button">Brancas</button><button class="chip-btn" data-hp-side="b" type="button">Pretas</button></div></div></div><div class="home-play-history-wrap"><div class="hp-hist-title">Lances</div><div class="home-play-history" id="home-play-history">Faça o primeiro lance para começar.</div></div><div class="home-play-actions"><button class="chip-btn" id="home-flip-btn" type="button" title="Virar tabuleiro">Virar</button><button class="chip-btn" id="home-undo-btn" type="button" title="Desfazer último lance">↩ Desfazer</button><button class="chip-btn hp-btn-reset" id="home-reset-btn" type="button">↺ Nova partida</button></div></aside></div></section></div><div id="screen-online" class="screen"><div class="online-topbar"><button class="btn btn-secondary jogar-back-btn" id="back-from-online" type="button">← Voltar ao início</button><div class="online-topbar-right"><span class="online-status-badge" id="online-status-badge" title="Status da conexão em tempo real"><span class="online-dot" id="online-status-dot"></span><span id="online-status-text">Aguardando chaves do Supabase</span></span><button class="btn btn-secondary online-sb-toggle" id="online-sb-toggle" type="button">Configurar Supabase</button></div></div><div class="online-sb-panel" id="online-sb-panel" hidden><div class="online-sb-head"><h3>Conexão com Supabase Realtime</h3><button class="chip-btn" id="online-sb-close" type="button">Fechar</button></div><div class="online-sb-grid"><div class="online-sb-field"><label for="online-sb-url">Project URL</label><input class="cfg-input" id="online-sb-url" type="url" placeholder="https://seu-projeto.supabase.co" autocomplete="off"></div><div class="online-sb-field"><label for="online-sb-key">Publishable / Anon Key</label><input class="cfg-input" id="online-sb-key" type="password" placeholder="sb_publishable_..." autocomplete="off"></div></div><div class="online-sb-actions"><button class="btn btn-primary" id="online-sb-save" type="button">Salvar e conectar</button><button class="btn btn-secondary" id="online-sb-clear" type="button">Desconectar</button><span class="online-sb-msg" id="online-sb-msg" aria-live="polite"></span></div><p class="online-sb-note">As chaves ficam salvas apenas neste navegador. Para criar as tabelas de salas e histórico, execute o arquivo <strong>supabase_setup.sql</strong> no SQL Editor do seu projeto Supabase. Os lances ao vivo usam canais <em>Realtime Broadcast</em> (sem atraso).</p></div><div id="online-lobby-view"><div class="online-head"><h2>Jogar Online</h2><p class="subtitle">Escolha o ritmo da partida e entre na fila ou convide um amigo por código.</p></div><div class="online-modes-grid"><section class="online-mode-card" aria-label="Bullet"><div class="om-header"><span class="om-icon om-bullet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><h3>Bullet</h3><p>Ritmo ultrarrápido</p></div></div><div class="om-controls"><button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="10 seg" data-tc-base="10" data-tc-inc="0"><span class="om-tc-main">10s</span><span class="om-tc-sub">10 segundos</span></button><button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="30 seg" data-tc-base="30" data-tc-inc="0"><span class="om-tc-main">30s</span><span class="om-tc-sub">30 segundos</span></button><button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="1 min" data-tc-base="60" data-tc-inc="0"><span class="om-tc-main">1 min</span><span class="om-tc-sub">1 + 0</span></button></div></section><section class="online-mode-card" aria-label="Blitz"><div class="om-header"><span class="om-icon om-blitz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4.5 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6-.2 2 .8 3.2 2 3.2-1.2-2.2-.8-5.4 0-8.2z"/></svg></span><div><h3>Blitz</h3><p>Velocidade e tática</p></div></div><div class="om-controls"><button class="om-tc-btn" type="button" data-tc-mode="Blitz" data-tc-label="3 min" data-tc-base="180" data-tc-inc="0"><span class="om-tc-main">3 min</span><span class="om-tc-sub">3 + 0</span></button><button class="om-tc-btn active" type="button" data-tc-mode="Blitz" data-tc-label="3 + 2" data-tc-base="180" data-tc-inc="2"><span class="om-tc-main">3 + 2</span><span class="om-tc-sub">3 min + 2s/lance</span></button><button class="om-tc-btn" type="button" data-tc-mode="Blitz" data-tc-label="5 min" data-tc-base="300" data-tc-inc="0"><span class="om-tc-main">5 min</span><span class="om-tc-sub">5 + 0</span></button></div></section><section class="online-mode-card" aria-label="Rápidas"><div class="om-header"><span class="om-icon om-rapid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span><div><h3>Rápidas</h3><p>Cálculo e estratégia</p></div></div><div class="om-controls"><button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="10 min" data-tc-base="600" data-tc-inc="0"><span class="om-tc-main">10 min</span><span class="om-tc-sub">10 + 0</span></button><button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="10 + 15" data-tc-base="600" data-tc-inc="15"><span class="om-tc-main">10 + 15</span><span class="om-tc-sub">10 min + 15s/lance</span></button><button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="15 min" data-tc-base="900" data-tc-inc="0"><span class="om-tc-main">15 min</span><span class="om-tc-sub">15 + 0</span></button></div></section></div><div class="online-action-bar"><div class="online-sel-summary"><span class="online-sel-k">Selecionado</span><strong class="online-sel-v" id="online-selected-label">Blitz · 3 + 2</strong></div><div class="online-side-pick" id="online-side-pick" role="group" aria-label="Cor preferida"><button class="chip-btn active" type="button" data-on-side="random">Aleatório</button><button class="chip-btn" type="button" data-on-side="white">Brancas</button><button class="chip-btn" type="button" data-on-side="black">Pretas</button></div><button class="btn btn-primary online-play-cta" id="online-find-btn" type="button">Procurar partida</button></div><div class="online-searching" id="online-searching" hidden><div class="online-spinner" aria-hidden="true"></div><div class="online-searching-txt"><strong id="online-search-title">Procurando oponente...</strong><span id="online-search-sub">Blitz · 3 + 2 — aguardando outro jogador na fila.</span></div><button class="btn btn-secondary" id="online-cancel-search" type="button">Cancelar</button></div><div class="online-friend-card"><div class="of-info"><h3>Jogar com amigo</h3><p>Crie uma sala privada e compartilhe o código, ou entre na sala de alguém.</p></div><div class="of-actions"><button class="btn btn-secondary" id="online-create-room" type="button">Criar sala privada</button><div class="of-join-group"><input class="cfg-input of-code-input" id="online-room-input" type="text" maxlength="10" placeholder="Ex.: RL-4K9A" aria-label="Código da sala"><button class="btn btn-secondary" id="online-join-room" type="button">Entrar</button></div></div><div class="of-room-banner" id="online-room-banner" hidden><span>Sala criada: <strong id="online-room-code"></strong></span><div class="of-room-btns"><button class="chip-btn" id="online-copy-code" type="button">Copiar código</button><button class="chip-btn" id="online-close-room" type="button">Fechar</button></div></div><div class="of-feedback" id="online-room-fb" aria-live="polite"></div><div style="text-align:right;margin-top:4px;"><button class="online-test-link" id="online-test-board" type="button">Testar tabuleiro e relógio localmente</button></div></div></div><div id="online-game-view" hidden><div class="online-game-layout"><div class="online-board-col"><div class="online-player-bar" id="online-top-bar"><div class="online-player-info"><span class="online-color-chip b" id="online-opp-chip"></span><span id="online-opp-name">Oponente</span></div><div class="online-clock" id="online-top-clock">03:00</div></div><div id="online-board" class="puzzle-board"></div><div class="online-player-bar" id="online-bot-bar"><div class="online-player-info"><span class="online-color-chip w" id="online-me-chip"></span><span id="online-me-name">Você</span></div><div class="online-clock" id="online-bot-clock">03:00</div></div></div><aside class="online-side-col"><div class="online-game-meta"><strong id="online-game-tc">Blitz · 3 + 2</strong><span id="online-game-room-label">Sala local</span></div><div class="online-game-status" id="online-game-status">Sua vez (Brancas)</div><div class="online-draw-prompt" id="online-draw-prompt" hidden><span>Seu oponente ofereceu empate.</span><div style="display:flex;gap:8px;"><button class="btn btn-primary" id="online-draw-accept" type="button" style="padding:6px 12px;font-size:.82rem;">Aceitar</button><button class="btn btn-secondary" id="online-draw-decline" type="button" style="padding:6px 12px;font-size:.82rem;">Recusar</button></div></div><div class="online-move-log" id="online-move-log">Os lances aparecerão aqui.</div><div class="online-game-btns"><button class="btn btn-secondary" id="online-flip-btn" type="button">Virar</button><button class="btn btn-secondary" id="online-offer-draw" type="button">Empate</button><button class="btn btn-secondary" id="online-resign-btn" type="button">Desistir</button><button class="btn btn-primary" id="online-back-lobby" type="button">Lobby</button></div></aside></div></div></div><div id="screen-estudar" class="screen"><h2>Estudar por Tema</h2><p class="subtitle">Siga a ordem recomendada abaixo para evoluir passo a passo, sem se perder.</p><div class="daily-card" id="daily-challenge-card"><div><div class="d-title">Desafio do Dia</div><div class="d-desc" id="daily-challenge-desc">Um novo exercício diário selecionado para você manter sua sequência.</div></div><button class="btn btn-primary" style="padding:10px 18px;font-size:.88rem;" id="daily-challenge-btn">Resolver agora →</button></div><div class="hub-group-label">1. Comece por aqui — Base essencial</div><div class="hub-grid-2"><div class="extra-option" data-section="aberturas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5h14V4M9 4v2M15 4v2M7 9l-1 9h12l-1-9M4 21h16v-3H4z"/></svg></div><div class="extra-title">Aberturas</div><div class="extra-desc">20 aberturas com ideias explicadas</div><span class="lvl-pill start">Iniciante</span></div><div class="extra-option" data-section="mates"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></div><div class="extra-title">Padrões de Mate</div><div class="extra-desc">Aprenda a dar xeque-mate</div><span class="lvl-pill start">Iniciante</span></div><div class="extra-option" data-section="taticas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="extra-title">Táticas</div><div class="extra-desc">Garfo, espeto e cravada</div><span class="lvl-pill start">Iniciante</span></div><div class="extra-option" data-section="finais"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><div class="extra-title">Finais</div><div class="extra-desc">Como vencer com poucas peças</div><span class="lvl-pill start">Iniciante</span></div></div><div class="hub-group-label">2. Pratique todo dia</div><div class="hub-grid-2"><div class="extra-option" data-section="treino"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="extra-title">Treino Rápido</div><div class="extra-desc">Exercícios guiados por tema</div><span class="lvl-pill play">Prática</span></div><div class="extra-option" data-section="rush"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></div><div class="extra-title">Puzzle Rush</div><div class="extra-desc">3 minutos • 3 vidas • recorde</div><span class="lvl-pill play">Desafio</span></div></div><div class="hub-group-label">3. Suba de nível e inspire-se</div><div class="hub-grid-2"><div class="extra-option" data-section="estrategia"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v1a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v1a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/></svg></div><div class="extra-title">Estratégia</div><div class="extra-desc">Como pensar e criar um plano</div><span class="lvl-pill mid">Intermediário</span></div><div class="extra-option" data-section="defesa"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="extra-title">Defesa</div><div class="extra-desc">Evite perder peças sem querer</div><span class="lvl-pill mid">Intermediário</span></div><div class="extra-option" data-section="classicas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div class="extra-title">Partidas Imortais</div><div class="extra-desc">100 jogos explicados lance a lance</div><span class="lvl-pill mid">Clássicos</span></div><div class="extra-option" data-section="mestres"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></div><div class="extra-title">Grandes Mestres</div><div class="extra-desc">História e jogos dos campeões</div><span class="lvl-pill mid">Clássicos</span></div></div><div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);text-align:center;"><button class="btn btn-secondary" id="back-from-estudar">← Voltar às faixas de rating</button></div></div><div id="screen-ferramentas" class="screen"><h2>Ferramentas</h2><p class="subtitle">Recursos práticos para treinar, revisar suas partidas e tirar dúvidas rápidas.</p><div class="hub-grid-3"><div class="extra-option" data-section="ia"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="extra-title">Análise com I.A.</div><div class="extra-desc">Jogue e receba dicas a cada lance</div></div><div class="extra-option" data-section="livre"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><div class="extra-title">Tabuleiro Livre</div><div class="extra-desc">Treine sozinho movendo os dois lados</div></div><div class="extra-option" data-section="pgn"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div><div class="extra-title">Analisar Partida</div><div class="extra-desc">Cole um PGN para rever com pausas</div></div><div class="extra-option" data-section="glossario"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="extra-title">Checklist &amp; Glossário</div><div class="extra-desc">O que checar + significado dos termos</div></div><div class="extra-option" data-section="coords"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div class="extra-title">Coordenadas</div><div class="extra-desc">Aprenda as casas em 30 segundos</div></div><div class="extra-option" data-section="progresso"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="extra-title">Meu Progresso</div><div class="extra-desc">Seus recordes, acertos e temas</div></div><div class="extra-option" data-section="config"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="extra-title" data-i18n="nav_config">Configurações</div><div class="extra-desc" data-i18n="cfg_card_desc">Perfil, cores, peças e idioma</div></div></div><div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);text-align:center;"><button class="btn btn-secondary" id="back-from-ferramentas">← Voltar às faixas de rating</button></div></div><div id="screen-plan" class="screen plan"></div><div id="screen-study" class="screen study"></div><div id="screen-aberturas" class="screen"></div><div id="screen-taticas" class="screen"></div><div id="screen-finais" class="screen"></div><div id="screen-treino" class="screen"></div><div id="screen-erros" class="screen"></div><div id="screen-pgn" class="screen"></div><div id="screen-glossario" class="screen"></div><div id="screen-mates" class="screen"></div><div id="screen-estrategia" class="screen"></div><div id="screen-defesa" class="screen"></div><div id="screen-classicas" class="screen"></div><div id="screen-mestres" class="screen"></div><div id="screen-ia" class="screen"></div><div id="screen-rush" class="screen"></div><div id="screen-coords" class="screen"></div><div id="screen-progresso" class="screen"></div><div id="screen-daily" class="screen"></div><div id="screen-livre" class="screen"></div><div id="screen-config" class="screen"></div></div><footer class="site-footer"><span id="site-footer-text"><strong>RoqueLab</strong> · Ensinando xadrez do básico ao avançado</span></footer></div><div class="modal-backdrop" id="promo-modal"><div class="modal-box" style="text-align:center;"><h3>Promoção do Peão</h3><p>Escolha em qual peça seu peão será promovido:</p><div class="promo-choices" id="promo-choices"></div></div></div><div class="modal-backdrop" id="goal-modal"><div class="modal-box"><h3>Meta Diária de Puzzles</h3><p>Quantos puzzles você quer resolver por dia para manter sua sequência ativa?</p><div class="filter-chips" id="goal-options"><button class="chip-btn" data-g="3">3 / dia</button><button class="chip-btn" data-g="5">5 / dia</button><button class="chip-btn" data-g="10">10 / dia</button><button class="chip-btn" data-g="20">20 / dia</button></div><button class="btn btn-secondary btn-block" id="goal-close-btn">Fechar</button></div></div><div class="toast" id="app-toast"></div><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoqueLab — Ensinando xadrez do básico ao avançado</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f172a%22%2F%3E%3Cpath%20d%3D%22M18%2010h6v5.5h5V10h6v5.5h5V10h6v10.5l-5%204.8v8.4l11.5%2017c1.8%202.9-.3%206.3-3.7%206.3H15.2c-3.4%200-5.5-3.4-3.7-6.3L23%2033.7v-8.4l-5-4.8V10z%22%20fill%3D%22none%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2024h18%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2029.5v5.5L18.5%2050c-.8%201.3.1%202.8%201.6%202.8h23.8c1.5%200%202.4-1.5%201.6-2.8L36%2035v-5.5%22%20fill%3D%22none%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23.8%2041h6M20.8%2046.2h5%22%20stroke%3D%22%23f8fafc%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<button class="sidebar-toggle hidden" id="sidebar-toggle-btn" aria-label="Abrir menu lateral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:middle;margin-right:6px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>Menu</button>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<aside class="app-sidebar" id="app-sidebar" aria-label="Menu lateral">
+  <div class="sidebar-head">
+    <div class="sidebar-brand"><span class="sidebar-brand-icon"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></span><span>Roque<span class="lab">Lab</span></span></div>
+    <button class="sidebar-close" id="sidebar-close-btn" aria-label="Fechar menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+
+  <div class="sidebar-scroll">
+    <nav class="sidebar-nav sidebar-home-nav" aria-label="Início">
+      <button class="sidebar-item sidebar-home-btn" data-sb-screen="question" type="button"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span>Voltar ao início</span></button>
+    </nav>
+    <div class="sidebar-section-title" data-i18n="sb_jogar">Jogar</div>
+    <nav class="sidebar-nav" aria-label="Jogar">
+    <button class="sidebar-item" data-sb-screen="jogar"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><span data-i18n="nav_jogar">Jogar contra I.A.</span></button>
+    <button class="sidebar-item" data-sb-screen="online"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Jogar Online</span></button>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title" data-i18n="sb_estudos">Estudos</div>
+    <nav class="sidebar-nav" aria-label="Estudos">
+    <button class="sidebar-item" data-sb-screen="aberturas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5h14V4M9 4v2M15 4v2M7 9l-1 9h12l-1-9M4 21h16v-3H4z"/></svg></span><span>Aberturas</span></button>
+    <button class="sidebar-item" data-sb-screen="taticas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span>Táticas</span></button>
+    <button class="sidebar-item" data-sb-screen="mates"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></span><span>Padrões de Mate</span></button>
+    <button class="sidebar-item" data-sb-screen="finais"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><span>Finais</span></button>
+    <button class="sidebar-item" data-sb-screen="estrategia"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v1a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v1a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/></svg></span><span>Estratégia</span></button>
+    <button class="sidebar-item" data-sb-screen="defesa"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Defesa &amp; Profilaxia</span></button>
+    <button class="sidebar-item" data-sb-screen="treino"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Treino Rápido</span></button>
+    <button class="sidebar-item" data-sb-screen="rush"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></span><span>Puzzle Rush</span></button>
+    <button class="sidebar-item sidebar-item-locked" type="button" disabled aria-disabled="true" title="Em breve"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span style="flex:1;text-align:left;">Cursos</span><span class="sb-lock-icon" aria-label="Bloqueado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></button>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title" data-i18n="sb_analises">Análises</div>
+    <nav class="sidebar-nav" aria-label="Análises">
+    <button class="sidebar-item" data-sb-screen="pgn"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><span>Analisar PGN</span></button>
+    <button class="sidebar-item" data-sb-screen="livre"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span>Tabuleiro Livre</span></button>
+    <button class="sidebar-item" data-sb-screen="mestres"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></span><span>Grandes Mestres</span></button>
+    <button class="sidebar-item" data-sb-screen="classicas"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span><span>Partidas Imortais</span></button>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title" data-i18n="sb_ferramentas">Ferramentas</div>
+    <nav class="sidebar-nav" aria-label="Ferramentas">
+    <button class="sidebar-item" data-sb-screen="ia"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span>Análise com I.A.</span></button>
+    <button class="sidebar-item" data-sb-screen="coords"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span>Coordenadas</span></button>
+    <button class="sidebar-item" data-sb-screen="glossario"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span>Checklist &amp; Glossário</span></button>
+    <button class="sidebar-item" data-sb-screen="progresso"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Meu Progresso</span></button>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    
+    <div class="sidebar-config-wrap">
+      <button class="sidebar-item" data-sb-screen="config"><span class="sb-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span data-i18n="nav_config">Configurações</span></button>
+    </div>
+    <div class="sidebar-footer" id="sb-footer-text">RoqueLab · Ensinando xadrez do básico ao avançado</div>
+  </div>
+</aside>
+<div class="container">
+  <header>
+    <h1><span class="header-brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></span><span id="header-brand-title" class="brand-wordmark">Roque<span class="lab">Lab</span></span></h1>
+    <p id="header-tagline">Ensinando xadrez do básico ao avançado</p>
+  </header>
+
+  <div class="top-bar hidden" id="top-bar">
+    <div class="top-stats top-stats-clean">
+      <button class="home-profile-chip" id="home-profile-bar" type="button" title="Editar perfil">
+        <span class="home-profile-avatar" id="home-profile-avatar">♟️</span>
+        <span class="home-profile-name" id="home-profile-name">Visitante</span>
+        <svg class="hp-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <div class="stat-pill streak" id="streak-pill" title="Dias seguidos estudando">
+        <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4.5 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6-.2 2 .8 3.2 2 3.2-1.2-2.2-.8-5.4 0-8.2z"/></svg>
+        <span class="pill-value"><span id="streak-count">0</span> dia(s)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="screen-welcome" class="screen active">
+      <div class="welcome-hero">
+        <div class="welcome-badge roquelab-logo-badge"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 8h6v6h5V8h6v6h5V8h6v12l-5 5v9l12 18c2 3.2-.3 7-4 7H15c-3.7 0-6-3.8-4-7l12-18v-9l-5-5V8z" stroke="#f59e0b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M23 23.5h18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M28 29.5v6.2l-10 15.6c-.9 1.4.1 3.2 1.8 3.2h24.4c1.7 0 2.7-1.8 1.8-3.2L36 35.7v-6.2" stroke="#f8fafc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 41.5H30M20.2 47h5.6" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h2 class="brand-wordmark">Roque<span class="lab">Lab</span></h2>
+        <p class="welcome-tagline" id="welcome-tagline">Ensinando xadrez do básico ao avançado</p>
+        <p>No RoqueLab você evolui com planos de estudo sob medida, aberturas comentadas passo a passo, desafios táticos interativos, finais essenciais e análise de partidas.</p>
+        <button class="btn btn-primary welcome-cta" id="btn-start">Vamos começar →</button>
+      </div>
+    </div>
+
+    <div id="screen-question" class="screen">
+      <div class="home-level-strip home-level-top">
+        <div class="home-level-head">
+          <h2>Qual a sua faixa de rating atual?</h2>
+          <p class="subtitle">Escolha seu nível para montar seu plano de estudos.</p>
+        </div>
+        <div class="options">
+          <div class="option" data-level="200-600"><div class="range">200 – 600</div><div class="label">Iniciante absoluto</div></div>
+          <div class="option" data-level="600-1000"><div class="range">600 – 1000</div><div class="label">Iniciante</div></div>
+          <div class="option" data-level="1000-1400"><div class="range">1000 – 1400</div><div class="label">Intermediário</div></div>
+          <div class="option" data-level="1400-2000"><div class="range">1400 – 2000</div><div class="label">Avançado</div></div>
+        </div>
+      </div>
+
+      <div class="q-quick-links home-quick-links home-quick-links-4">
+        <button class="q-action-card" id="go-jogar-btn" type="button">
+          <span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <span class="q-action-text">
+            <strong>Jogar contra I.A.</strong>
+            <span>Partida rápida no tabuleiro</span>
+          </span>
+          <span class="q-action-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="q-action-card" id="go-online-btn" type="button">
+          <span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <span class="q-action-text">
+            <strong>Jogar Online</strong>
+            <span>Bullet, Blitz e Rápidas</span>
+          </span>
+          <span class="q-action-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="q-action-card" id="go-estudar-btn" type="button">
+          <span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="q-action-text">
+            <strong>Estudar por tema</strong>
+            <span>Aberturas, táticas e finais</span>
+          </span>
+          <span class="q-action-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="q-action-card" id="go-ferramentas-btn" type="button">
+          <span class="q-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <span class="q-action-text">
+            <strong>Ferramentas</strong>
+            <span>I.A., tabuleiro livre e PGN</span>
+          </span>
+          <span class="q-action-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="screen-jogar" class="screen">
+      <div class="jogar-screen-topbar">
+        <button class="btn btn-secondary jogar-back-btn" id="back-from-jogar" type="button">← Voltar ao início</button>
+      </div>
+      <section id="home-play-section" class="home-play-section" aria-label="Jogar contra o bot">
+        <div class="home-play-layout">
+          <div class="home-play-board-col">
+            <div class="home-play-eval">
+              <div class="eval-bar-wrap" title="Avaliação da posição">
+                <div class="eval-bar-fill" id="home-eval-fill"></div>
+                <div class="eval-bar-label" id="home-eval-label">0.0</div>
+              </div>
+            </div>
+            <div class="home-play-board-wrap">
+              <div class="match-player-bar" id="hp-bot-bar">
+                <div class="match-player-left">
+                  <div class="match-avatar bot" id="hp-bot-avatar">🤖</div>
+                  <div>
+                    <div class="match-name-row"><span id="hp-bot-bar-name">Bot Fácil</span> <span class="elo-badge" id="hp-bot-bar-elo">★ 800</span></div>
+                    <div class="match-sub-row">Inteligência Artificial · RoqueLab</div>
+                  </div>
+                </div>
+              </div>
+              <div id="home-play-board" class="puzzle-board home-play-board"></div>
+              <div class="match-player-bar" id="hp-player-bar">
+                <div class="match-player-left">
+                  <div class="match-avatar" id="hp-player-avatar">♟️</div>
+                  <div>
+                    <div class="match-name-row"><span id="hp-player-name">Visitante</span> <span class="flag-emoji" id="hp-player-flag">🇧🇷</span> <span class="elo-badge" id="hp-player-elo">★ 1000</span></div>
+                    <div class="match-sub-row" id="hp-player-sub">Você</div>
+                  </div>
+                </div>
+                <div id="hp-player-delta"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="home-play-side">
+            <div class="home-play-side-head">
+              <h3 class="home-play-title">Jogar contra I.A.</h3>
+              <button class="hp-link-btn" id="home-open-ia-btn" type="button">Análise completa →</button>
+            </div>
+
+            <div class="home-play-status" id="home-play-status">Sua vez (Brancas)</div>
+
+            <div class="home-play-meta-line">
+              <span id="home-bot-name">Bot Fácil</span>
+              <span class="hp-dot">·</span>
+              <span>Lance <strong id="home-move-num">1</strong></span>
+            </div>
+
+            <div class="home-play-inline-opts">
+              <div class="home-play-group" id="home-bot-levels" role="group" aria-label="Nível do bot">
+                <span class="hp-label">Nível</span>
+                <div class="hp-seg">
+                  <button class="chip-btn active" data-hp-depth="1" type="button">Fácil</button>
+                  <button class="chip-btn" data-hp-depth="2" type="button">Médio</button>
+                  <button class="chip-btn" data-hp-depth="3" type="button">Forte</button>
+                </div>
+              </div>
+              <div class="home-play-group" id="home-bot-sides" role="group" aria-label="Cor das peças">
+                <span class="hp-label">Cor</span>
+                <div class="hp-seg">
+                  <button class="chip-btn active" data-hp-side="w" type="button">Brancas</button>
+                  <button class="chip-btn" data-hp-side="b" type="button">Pretas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-play-history-wrap">
+              <div class="hp-hist-title">Lances</div>
+              <div class="home-play-history" id="home-play-history">Faça o primeiro lance para começar.</div>
+            </div>
+
+            <div class="home-play-actions">
+              <button class="chip-btn" id="home-flip-btn" type="button" title="Virar tabuleiro">Virar</button>
+              <button class="chip-btn" id="home-undo-btn" type="button" title="Desfazer último lance">↩ Desfazer</button>
+              <button class="chip-btn hp-btn-reset" id="home-reset-btn" type="button">↺ Nova partida</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div id="screen-online" class="screen">
+      <div class="online-topbar">
+        <button class="btn btn-secondary jogar-back-btn" id="back-from-online" type="button">← Voltar ao início</button>
+        <div class="online-topbar-right">
+          <span class="online-status-badge" id="online-status-badge" title="Status da conexão em tempo real">
+            <span class="online-dot" id="online-status-dot"></span>
+            <span id="online-status-text">Conectando ao servidor...</span>
+          </span>
+          <button class="btn btn-secondary online-sb-toggle" id="online-sb-toggle" type="button" style="display:none;">Servidor Online</button>
+        </div>
+      </div>
+
+      <div class="online-sb-panel" id="online-sb-panel" hidden style="display:none!important;">
+        <div class="online-sb-head">
+          <h3>Conexão com Servidor Online</h3>
+          <button class="chip-btn" id="online-sb-close" type="button">Fechar</button>
+        </div>
+        <div class="online-sb-grid">
+          <div class="online-sb-field">
+            <label for="online-sb-url">Project URL</label>
+            <input class="cfg-input" id="online-sb-url" type="url" placeholder="https://servidor.roquelab" autocomplete="off">
+          </div>
+          <div class="online-sb-field">
+            <label for="online-sb-key">Publishable / Anon Key</label>
+            <input class="cfg-input" id="online-sb-key" type="password" placeholder="sb_publishable_..." autocomplete="off">
+          </div>
+        </div>
+        <div class="online-sb-actions">
+          <button class="btn btn-primary" id="online-sb-save" type="button">Salvar e conectar</button>
+          <button class="btn btn-secondary" id="online-sb-clear" type="button">Desconectar</button>
+          <span class="online-sb-msg" id="online-sb-msg" aria-live="polite"></span>
+        </div>
+        <p class="online-sb-note">As chaves ficam salvas apenas neste navegador. Para criar as tabelas de salas e histórico, configuração automática do servidor RoqueLab. Os lances ao vivo usam canais <em>Realtime Broadcast</em> (sem atraso).</p>
+      </div>
+
+      <div id="online-lobby-view">
+        <div class="online-head">
+          <h2>Jogar Online</h2>
+          <p class="subtitle">Escolha o ritmo da partida e entre na fila ou convide um amigo por código.</p>
+        </div>
+
+        <div class="online-modes-grid">
+          <section class="online-mode-card" aria-label="Bullet">
+            <div class="om-header">
+              <span class="om-icon om-bullet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <div>
+                <h3>Bullet</h3>
+                <p>Ritmo ultrarrápido</p>
+              </div>
+            </div>
+            <div class="om-controls">
+              <button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="10 seg" data-tc-base="10" data-tc-inc="0">
+                <span class="om-tc-main">10s</span>
+                <span class="om-tc-sub">10 segundos</span>
+              </button>
+              <button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="30 seg" data-tc-base="30" data-tc-inc="0">
+                <span class="om-tc-main">30s</span>
+                <span class="om-tc-sub">30 segundos</span>
+              </button>
+              <button class="om-tc-btn" type="button" data-tc-mode="Bullet" data-tc-label="1 min" data-tc-base="60" data-tc-inc="0">
+                <span class="om-tc-main">1 min</span>
+                <span class="om-tc-sub">1 + 0</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="online-mode-card" aria-label="Blitz">
+            <div class="om-header">
+              <span class="om-icon om-blitz" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4.5 5 6.5 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6-.2 2 .8 3.2 2 3.2-1.2-2.2-.8-5.4 0-8.2z"/></svg>
+              </span>
+              <div>
+                <h3>Blitz</h3>
+                <p>Velocidade e tática</p>
+              </div>
+            </div>
+            <div class="om-controls">
+              <button class="om-tc-btn" type="button" data-tc-mode="Blitz" data-tc-label="3 min" data-tc-base="180" data-tc-inc="0">
+                <span class="om-tc-main">3 min</span>
+                <span class="om-tc-sub">3 + 0</span>
+              </button>
+              <button class="om-tc-btn active" type="button" data-tc-mode="Blitz" data-tc-label="3 + 2" data-tc-base="180" data-tc-inc="2">
+                <span class="om-tc-main">3 + 2</span>
+                <span class="om-tc-sub">3 min + 2s/lance</span>
+              </button>
+              <button class="om-tc-btn" type="button" data-tc-mode="Blitz" data-tc-label="5 min" data-tc-base="300" data-tc-inc="0">
+                <span class="om-tc-main">5 min</span>
+                <span class="om-tc-sub">5 + 0</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="online-mode-card" aria-label="Rápidas">
+            <div class="om-header">
+              <span class="om-icon om-rapid" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              </span>
+              <div>
+                <h3>Rápidas</h3>
+                <p>Cálculo e estratégia</p>
+              </div>
+            </div>
+            <div class="om-controls">
+              <button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="10 min" data-tc-base="600" data-tc-inc="0">
+                <span class="om-tc-main">10 min</span>
+                <span class="om-tc-sub">10 + 0</span>
+              </button>
+              <button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="10 + 15" data-tc-base="600" data-tc-inc="15">
+                <span class="om-tc-main">10 + 15</span>
+                <span class="om-tc-sub">10 min + 15s/lance</span>
+              </button>
+              <button class="om-tc-btn" type="button" data-tc-mode="Rápidas" data-tc-label="15 min" data-tc-base="900" data-tc-inc="0">
+                <span class="om-tc-main">15 min</span>
+                <span class="om-tc-sub">15 + 0</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="online-action-bar">
+          <div class="online-sel-summary">
+            <span class="online-sel-k">Selecionado</span>
+            <strong class="online-sel-v" id="online-selected-label">Blitz · 3 + 2</strong>
+          </div>
+
+          <div class="online-side-pick" id="online-side-pick" role="group" aria-label="Cor preferida">
+            <button class="chip-btn active" type="button" data-on-side="random">Aleatório</button>
+            <button class="chip-btn" type="button" data-on-side="white">Brancas</button>
+            <button class="chip-btn" type="button" data-on-side="black">Pretas</button>
+          </div>
+
+          <button class="btn btn-primary online-play-cta" id="online-find-btn" type="button">Procurar partida</button>
+        </div>
+
+        <div class="online-searching" id="online-searching" hidden>
+          <div class="online-spinner" aria-hidden="true"></div>
+          <div class="online-searching-txt">
+            <strong id="online-search-title">Procurando oponente...</strong>
+            <span id="online-search-sub">Blitz · 3 + 2 — aguardando outro jogador na fila.</span>
+          </div>
+          <button class="btn btn-secondary" id="online-cancel-search" type="button">Cancelar</button>
+        </div>
+
+        <div class="online-friend-card">
+          <div class="of-info">
+            <h3>Jogar com amigo</h3>
+            <p>Crie uma sala privada e compartilhe o código, ou entre na sala de alguém.</p>
+          </div>
+          <div class="of-actions">
+            <button class="btn btn-secondary" id="online-create-room" type="button">Criar sala privada</button>
+            <div class="of-join-group">
+              <input class="cfg-input of-code-input" id="online-room-input" type="text" maxlength="10" placeholder="Ex.: RL-4K9A" aria-label="Código da sala">
+              <button class="btn btn-secondary" id="online-join-room" type="button">Entrar</button>
+            </div>
+          </div>
+          <div class="of-room-banner" id="online-room-banner" hidden>
+            <span>Sala criada: <strong id="online-room-code"></strong></span>
+            <div class="of-room-btns">
+              <button class="chip-btn" id="online-copy-code" type="button">Copiar código</button>
+              <button class="chip-btn" id="online-close-room" type="button">Fechar</button>
+            </div>
+          </div>
+          <div class="of-feedback" id="online-room-fb" aria-live="polite"></div>
+          <div style="text-align:right;margin-top:4px;">
+            <button class="online-test-link" id="online-test-board" type="button">Testar tabuleiro e relógio localmente</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="online-game-view" hidden>
+        <div class="online-game-layout">
+          <div class="online-board-col">
+            <div class="online-player-bar" id="online-top-bar">
+              <div class="online-player-info" style="display:flex;align-items:center;gap:8px;">
+                <span class="online-color-chip b" id="online-opp-chip"></span>
+                <span class="match-avatar bot" id="online-opp-avatar" style="width:28px;height:28px;font-size:.8rem;">♟</span>
+                <span id="online-opp-name" style="font-weight:700;">Oponente</span>
+                <span class="flag-emoji" id="online-opp-flag">🌍</span>
+                <span class="elo-badge" id="online-opp-elo">★ 1000</span>
+              </div>
+              <div class="online-clock" id="online-top-clock">03:00</div>
+            </div>
+            <div id="online-board" class="puzzle-board"></div>
+            <div class="online-player-bar" id="online-bot-bar">
+              <div class="online-player-info" style="display:flex;align-items:center;gap:8px;">
+                <span class="online-color-chip w" id="online-me-chip"></span>
+                <span class="match-avatar" id="online-me-avatar" style="width:28px;height:28px;font-size:.8rem;">♟</span>
+                <span id="online-me-name" style="font-weight:700;">Você</span>
+                <span class="flag-emoji" id="online-me-flag">🇧🇷</span>
+                <span class="elo-badge" id="online-me-elo">★ 1000</span>
+                <span id="online-me-delta"></span>
+              </div>
+              <div class="online-clock" id="online-bot-clock">03:00</div>
+            </div>
+          </div>
+
+          <aside class="online-side-col">
+            <div class="online-game-meta">
+              <strong id="online-game-tc">Blitz · 3 + 2</strong>
+              <span id="online-game-room-label">Sala local</span>
+            </div>
+            <div class="online-game-status" id="online-game-status">Sua vez (Brancas)</div>
+            <div class="online-draw-prompt" id="online-draw-prompt" hidden>
+              <span>Seu oponente ofereceu empate.</span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-primary" id="online-draw-accept" type="button" style="padding:6px 12px;font-size:.82rem;">Aceitar</button>
+                <button class="btn btn-secondary" id="online-draw-decline" type="button" style="padding:6px 12px;font-size:.82rem;">Recusar</button>
+              </div>
+            </div>
+            <div class="online-move-log" id="online-move-log">Os lances aparecerão aqui.</div>
+            <div class="online-game-btns">
+              <button class="btn btn-secondary" id="online-flip-btn" type="button">Virar</button>
+              <button class="btn btn-secondary" id="online-offer-draw" type="button">Empate</button>
+              <button class="btn btn-secondary" id="online-resign-btn" type="button">Desistir</button>
+              <button class="btn btn-primary" id="online-back-lobby" type="button">Lobby</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-estudar" class="screen">
+      <h2>Estudar por Tema</h2>
+      <p class="subtitle">Siga a ordem recomendada abaixo para evoluir passo a passo, sem se perder.</p>
+
+      <div class="daily-card" id="daily-challenge-card">
+        <div>
+          <div class="d-title">Desafio do Dia</div>
+          <div class="d-desc" id="daily-challenge-desc">Um novo exercício diário selecionado para você manter sua sequência.</div>
+        </div>
+        <button class="btn btn-primary" style="padding:10px 18px;font-size:.88rem;" id="daily-challenge-btn">Resolver agora →</button>
+      </div>
+
+      <div class="hub-group-label">1. Comece por aqui — Base essencial</div>
+      <div class="hub-grid-2">
+        <div class="extra-option" data-section="aberturas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5h14V4M9 4v2M15 4v2M7 9l-1 9h12l-1-9M4 21h16v-3H4z"/></svg></div><div class="extra-title">Aberturas</div><div class="extra-desc">20 aberturas com ideias explicadas</div><span class="lvl-pill start">Iniciante</span></div>
+        <div class="extra-option" data-section="mates"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></div><div class="extra-title">Padrões de Mate</div><div class="extra-desc">Aprenda a dar xeque-mate</div><span class="lvl-pill start">Iniciante</span></div>
+        <div class="extra-option" data-section="taticas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="extra-title">Táticas</div><div class="extra-desc">Garfo, espeto e cravada</div><span class="lvl-pill start">Iniciante</span></div>
+        <div class="extra-option" data-section="finais"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><div class="extra-title">Finais</div><div class="extra-desc">Como vencer com poucas peças</div><span class="lvl-pill start">Iniciante</span></div>
+      </div>
+
+      <div class="hub-group-label">2. Pratique todo dia</div>
+      <div class="hub-grid-2">
+        <div class="extra-option" data-section="treino"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="extra-title">Treino Rápido</div><div class="extra-desc">Exercícios guiados por tema</div><span class="lvl-pill play">Prática</span></div>
+        <div class="extra-option" data-section="rush"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></div><div class="extra-title">Puzzle Rush</div><div class="extra-desc">3 minutos • 3 vidas • recorde</div><span class="lvl-pill play">Desafio</span></div>
+      </div>
+
+      <div class="hub-group-label">3. Suba de nível e inspire-se</div>
+      <div class="hub-grid-2">
+        <div class="extra-option" data-section="estrategia"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v1a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5 3 3 0 0 1-2 5v1a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/></svg></div><div class="extra-title">Estratégia</div><div class="extra-desc">Como pensar e criar um plano</div><span class="lvl-pill mid">Intermediário</span></div>
+        <div class="extra-option" data-section="defesa"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="extra-title">Defesa</div><div class="extra-desc">Evite perder peças sem querer</div><span class="lvl-pill mid">Intermediário</span></div>
+        <div class="extra-option" data-section="classicas"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div class="extra-title">Partidas Imortais</div><div class="extra-desc">100 jogos explicados lance a lance</div><span class="lvl-pill mid">Clássicos</span></div>
+        <div class="extra-option" data-section="mestres"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-10-5 4-3-6-3 6-5-4-2 10z"/><path d="M4 21h16"/></svg></div><div class="extra-title">Grandes Mestres</div><div class="extra-desc">História e jogos dos campeões</div><span class="lvl-pill mid">Clássicos</span></div>
+      </div>
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);text-align:center;">
+        <button class="btn btn-secondary" id="back-from-estudar">← Voltar às faixas de rating</button>
+      </div>
+    </div>
+
+    <div id="screen-ferramentas" class="screen">
+      <h2>Ferramentas</h2>
+      <p class="subtitle">Recursos práticos para treinar, revisar suas partidas e tirar dúvidas rápidas.</p>
+      <div class="hub-grid-3">
+        <div class="extra-option" data-section="ia"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="extra-title">Análise com I.A.</div><div class="extra-desc">Jogue e receba dicas a cada lance</div></div>
+        <div class="extra-option" data-section="livre"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><div class="extra-title">Tabuleiro Livre</div><div class="extra-desc">Treine sozinho movendo os dois lados</div></div>
+        <div class="extra-option" data-section="pgn"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div><div class="extra-title">Analisar Partida</div><div class="extra-desc">Cole um PGN para rever com pausas</div></div>
+        <div class="extra-option" data-section="glossario"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="extra-title">Checklist &amp; Glossário</div><div class="extra-desc">O que checar + significado dos termos</div></div>
+        <div class="extra-option" data-section="coords"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><div class="extra-title">Coordenadas</div><div class="extra-desc">Aprenda as casas em 30 segundos</div></div>
+        <div class="extra-option" data-section="progresso"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="extra-title">Meu Progresso</div><div class="extra-desc">Seus recordes, acertos e temas</div></div>
+        <div class="extra-option" data-section="config"><div class="extra-icon"><svg class="ui-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="extra-title" data-i18n="nav_config">Configurações</div><div class="extra-desc" data-i18n="cfg_card_desc">Perfil, cores, peças e idioma</div></div>
+      </div>
+      <div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);text-align:center;">
+        <button class="btn btn-secondary" id="back-from-ferramentas">← Voltar às faixas de rating</button>
+      </div>
+    </div>
+    <div id="screen-plan" class="screen plan"></div>
+    <div id="screen-study" class="screen study"></div>
+    <div id="screen-aberturas" class="screen"></div>
+    <div id="screen-taticas" class="screen"></div>
+    <div id="screen-finais" class="screen"></div>
+    <div id="screen-treino" class="screen"></div>
+    <div id="screen-erros" class="screen"></div>
+    <div id="screen-pgn" class="screen"></div>
+    <div id="screen-glossario" class="screen"></div>
+    <div id="screen-mates" class="screen"></div>
+    <div id="screen-estrategia" class="screen"></div>
+    <div id="screen-defesa" class="screen"></div>
+    <div id="screen-classicas" class="screen"></div>
+    <div id="screen-mestres" class="screen"></div>
+    <div id="screen-ia" class="screen"></div>
+    <div id="screen-rush" class="screen"></div>
+    <div id="screen-coords" class="screen"></div>
+    <div id="screen-progresso" class="screen"></div>
+    <div id="screen-daily" class="screen"></div>
+    <div id="screen-livre" class="screen"></div>
+    <div id="screen-config" class="screen"></div>
+  </div>
+  <footer class="site-footer"><span id="site-footer-text"><strong>RoqueLab</strong> · Ensinando xadrez do básico ao avançado</span></footer>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="modal-backdrop" id="promo-modal">
+  <div class="modal-box" style="text-align:center;">
+    <h3>Promoção do Peão</h3>
+    <p>Escolha em qual peça seu peão será promovido:</p>
+    <div class="promo-choices" id="promo-choices"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="goal-modal">
+  <div class="modal-box">
+    <h3>Meta Diária de Puzzles</h3>
+    <p>Quantos puzzles você quer resolver por dia para manter sua sequência ativa?</p>
+    <div class="filter-chips" id="goal-options">
+      <button class="chip-btn" data-g="3">3 / dia</button>
+      <button class="chip-btn" data-g="5">5 / dia</button>
+      <button class="chip-btn" data-g="10">10 / dia</button>
+      <button class="chip-btn" data-g="20">20 / dia</button>
+    </div>
+    <button class="btn btn-secondary btn-block" id="goal-close-btn">Fechar</button>
+  </div>
+</div>
+
+
+
+<div class="toast" id="app-toast"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="app.js"></script></body>
+</html>
